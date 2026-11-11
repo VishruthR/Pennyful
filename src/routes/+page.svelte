@@ -5,7 +5,7 @@
   import type { PageProps } from "./$types";
   import { invalidate } from "$app/navigation";
   import Button from "$lib/components/Button.svelte";
-    import { plaidApi } from "$lib/api/plaid";
+  import { plaidApi } from "$lib/api/plaid";
 
   let { data }: PageProps = $props();
 
@@ -15,12 +15,13 @@
 
   const syncTransactions = async () => {
     const plaidItems = await plaidApi.getPlaidItems();
-    const firstItem = plaidItems[0];
-    const count = await plaidApi.syncTransactions(firstItem.item_id);
-    console.log("transactions synced", count);
-
+    await Promise.all(plaidItems.map(async (item) => {
+      const count = await plaidApi.syncTransactions(item.item_id);
+      console.log("transactions synced", count);
+    }));
+    
     await invalidate("home:transaction-table");
-  }
+  };
 </script>
 
 <main class="container">

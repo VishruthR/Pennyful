@@ -17,7 +17,7 @@ const savePlaidCredentials = async (
 
 const getPlaidItems = async (): Promise<PlaidItem[]> => {
   return await invoke("get_plaid_items");
-}
+};
 
 const savePlaidClientId = async (client_id: string): Promise<void> => {
   await invoke("save_plaid_client_id", {

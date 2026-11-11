@@ -36,9 +36,7 @@ fn plaid_client(app_handle: &tauri::AppHandle) -> Result<PlaidClient, String> {
 }
 
 #[tauri::command]
-pub async fn get_plaid_items(
-    state: tauri::State<'_, AppState>,
-) -> Result<Vec<PlaidItem>, String> {
+pub async fn get_plaid_items(state: tauri::State<'_, AppState>) -> Result<Vec<PlaidItem>, String> {
     let db = &state.db;
 
     let plaid_items = queries::get_plaid_items(&db.0)

@@ -1,9 +1,7 @@
 use crate::plaid::plaid_item::PlaidItem;
 use sqlx::{Pool, Sqlite, SqliteConnection};
 
-pub async fn get_plaid_items(
-    pool: &Pool<Sqlite>,
-) -> Result<Vec<PlaidItem>, sqlx::Error> {
+pub async fn get_plaid_items(pool: &Pool<Sqlite>) -> Result<Vec<PlaidItem>, sqlx::Error> {
     let query = r#"
         SELECT
             pi.item_id,
