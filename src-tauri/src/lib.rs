@@ -131,6 +131,7 @@ pub fn run() {
             accounts::commands::get_accounts_of_item,
             banks::commands::get_linked_institutions,
             importers::commands::import_transactions,
+            plaid::commands::get_plaid_items,
             plaid::commands::generate_link_token,
             plaid::commands::generate_access_token_from_hosted_link,
             plaid::commands::sync_transactions,
