@@ -15,7 +15,7 @@
 
 <script lang="ts">
   import Icon from "@iconify/svelte";
-  import { formatDate, formatSignedCurrencyChange } from "$lib/utils/format";
+  import { formatDate, formatSignedCurrencyAmount } from "$lib/utils/format";
   import { getInstitutionIcon } from "$lib/utils/institutionLogos";
   import CategoryCombobox from "$lib/components/CategoryCombobox.svelte";
   import type { FullTransaction } from "$lib/types/full_transaction";
@@ -60,7 +60,7 @@
           ? 'positive'
           : 'negative'}"
       >
-        {formatSignedCurrencyChange(transaction.transaction.amount)}
+        {formatSignedCurrencyAmount(transaction.transaction.amount)}
       </span>
     </div>
   </div>

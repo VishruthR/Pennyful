@@ -5,6 +5,7 @@
 -->
 
 <script lang="ts">
+    import { formatSignedCurrencyAmount } from "$lib/utils/format";
   import {
     Plot,
     Line,
@@ -42,7 +43,7 @@
 
   // We convert to epoch milliseconds to enable proper equality comparisons between Dates
   const monthTimestamps = $derived(monthlyStats.map((d) => d.date.getTime()));
-  const amounts = $derived(monthlyStats.flatMap((d) => [d.income, d.spending]));
+  const amounts = $derived(monthlyStats.flatMap((d) => [Math.abs(d.income), Math.abs(d.spending)]));
   const minAmount = $derived(Math.min(...amounts));
   const maxAmount = $derived(Math.max(...amounts));
 
@@ -68,6 +69,8 @@
   const monthlyStatsRecord = $derived(
     monthlyStats.map((d) => Object.fromEntries(Object.entries(d))),
   );
+  $inspect(monthlyStats);
+  $inspect(amounts);
 </script>
 
 <div class="container">
@@ -127,15 +130,13 @@
               </div>
               <div class="tooltip-data-line">
                 <p class="tooltip-data-text">Spending</p>
-                <p class="tooltip-data-text spending">-${datum.spending}</p>
+                <p class="tooltip-data-text spending">{formatSignedCurrencyAmount(datum.spending)}</p>
               </div>
               <hr class="tooltip-divider" />
               <div class="tooltip-data-line">
                 <p class="tooltip-data-text">Savings</p>
                 <p class="tooltip-data-text savings">
-                  {datum.income - datum.spending >= 0
-                    ? "+"
-                    : ""}${datum.income - datum.spending}
+                  {formatSignedCurrencyAmount(datum.income - datum.spending)}
                 </p>
               </div>
             </div>
