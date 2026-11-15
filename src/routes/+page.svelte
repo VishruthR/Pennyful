@@ -15,11 +15,13 @@
 
   const syncTransactions = async () => {
     const plaidItems = await plaidApi.getPlaidItems();
-    await Promise.all(plaidItems.map(async (item) => {
-      const count = await plaidApi.syncTransactions(item.item_id);
-      console.log("transactions synced", count);
-    }));
-    
+    await Promise.all(
+      plaidItems.map(async (item) => {
+        const count = await plaidApi.syncTransactions(item.item_id);
+        console.log("transactions synced", count);
+      }),
+    );
+
     await invalidate("home:transaction-table");
   };
 </script>
