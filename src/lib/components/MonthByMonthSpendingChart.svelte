@@ -5,7 +5,7 @@
 -->
 
 <script lang="ts">
-    import { formatSignedCurrencyAmount } from "$lib/utils/format";
+  import { formatSignedCurrencyAmount } from "$lib/utils/format";
   import {
     Plot,
     Line,
@@ -43,7 +43,9 @@
 
   // We convert to epoch milliseconds to enable proper equality comparisons between Dates
   const monthTimestamps = $derived(monthlyStats.map((d) => d.date.getTime()));
-  const amounts = $derived(monthlyStats.flatMap((d) => [Math.abs(d.income), Math.abs(d.spending)]));
+  const amounts = $derived(
+    monthlyStats.flatMap((d) => [Math.abs(d.income), Math.abs(d.spending)]),
+  );
   const minAmount = $derived(Math.min(...amounts));
   const maxAmount = $derived(Math.max(...amounts));
 
@@ -130,7 +132,9 @@
               </div>
               <div class="tooltip-data-line">
                 <p class="tooltip-data-text">Spending</p>
-                <p class="tooltip-data-text spending">{formatSignedCurrencyAmount(datum.spending)}</p>
+                <p class="tooltip-data-text spending">
+                  {formatSignedCurrencyAmount(datum.spending)}
+                </p>
               </div>
               <hr class="tooltip-divider" />
               <div class="tooltip-data-line">

@@ -166,7 +166,7 @@ fn plaid_transaction_to_new_transaction(
         Some(plaid_transaction_id),
         Some(name),
         plaid_transaction.merchant_entity_id.clone(),
-        amount,
+        -amount,
         plaid_transaction
             .authorized_date
             .unwrap_or(plaid_transaction.date),
@@ -247,6 +247,7 @@ async fn sync_transactions_with_retry(
                 ));
             }
         };
+
 
         // If a transaction fails to fit our data model (probably due to amount conversion) then it
         // will be logged and filtered here

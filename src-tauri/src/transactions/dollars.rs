@@ -8,6 +8,7 @@ use sqlx::{
     Sqlite, Type,
 };
 use std::fmt;
+use std::ops::Neg;
 
 // Custom type to represent financial quantities. `rust_decimal` provides the foundation.
 // However, sqlx doesn't support a "decimal" type. Therefore, we convert to an int and multiply
@@ -67,4 +68,12 @@ macro_rules! dollars {
     ( $( $tokens:tt )* ) => {
         Dollars(rust_decimal::dec!($($tokens)*))
     };
+}
+
+impl Neg for Dollars {
+    type Output = Self;
+
+    fn neg(self) -> Self::Output {
+        Dollars(-&self.0)
+    }
 }

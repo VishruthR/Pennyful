@@ -24,8 +24,8 @@ export const load: PageLoad = async ({ depends }) => {
     const monthlyStats = spendingAndIncome.map(([spending, income], idx) => {
       return {
         date: lastTwelveMonths[idx],
-        income: Math.abs(Number(income)),
-        spending: Number(spending),
+        income: Number(income),
+        spending: Number(spending) * -1,
       };
     });
 
