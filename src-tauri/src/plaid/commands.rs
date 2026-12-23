@@ -248,7 +248,6 @@ async fn sync_transactions_with_retry(
             }
         };
 
-
         // If a transaction fails to fit our data model (probably due to amount conversion) then it
         // will be logged and filtered here
         all_data

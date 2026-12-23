@@ -71,8 +71,6 @@
   const monthlyStatsRecord = $derived(
     monthlyStats.map((d) => Object.fromEntries(Object.entries(d))),
   );
-  $inspect(monthlyStats);
-  $inspect(amounts);
 </script>
 
 <div class="container">
