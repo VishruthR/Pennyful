@@ -1,7 +1,10 @@
 <!-- @component
   This component renders the last twelve months of the user's spending and income.
+
   It categories all transactions in the `Income` category as income and all transactions
   in other categories as `Spending`.
+  
+  `monthlyStats.spending` should be positive when spending is a debit on the account.
 -->
 
 <script lang="ts">
@@ -36,6 +39,11 @@
     ]);
   });
 
+  // SveltePlot wants string-indexable dictionaries
+  const monthlyStatsRecord = $derived(
+    monthlyStats.map((d) => Object.fromEntries(Object.entries(d))),
+  );
+
   const formatDate = (date: Date) => {
     const monthString = date.toLocaleString("default", { month: "short" });
     return `${monthString} ${date.getFullYear()}`;
@@ -43,6 +51,7 @@
 
   // We convert to epoch milliseconds to enable proper equality comparisons between Dates
   const monthTimestamps = $derived(monthlyStats.map((d) => d.date.getTime()));
+
   const amounts = $derived(
     monthlyStats.flatMap((d) => [Math.abs(d.income), Math.abs(d.spending)]),
   );
@@ -66,11 +75,6 @@
 
     return `${horizontal} ${vertical}`;
   };
-
-  // SveltePlot wants string-indexable dictionaries
-  const monthlyStatsRecord = $derived(
-    monthlyStats.map((d) => Object.fromEntries(Object.entries(d))),
-  );
 </script>
 
 <div class="container">
@@ -126,19 +130,19 @@
             <div class="tooltip-data">
               <div class="tooltip-data-line">
                 <p class="tooltip-data-text">Income</p>
-                <p class="tooltip-data-text income">+${datum.income}</p>
+                <p class="tooltip-data-text income">{formatSignedCurrencyAmount(datum.income, true)}</p>
               </div>
               <div class="tooltip-data-line">
                 <p class="tooltip-data-text">Spending</p>
                 <p class="tooltip-data-text spending">
-                  {formatSignedCurrencyAmount(datum.spending)}
+                  {formatSignedCurrencyAmount(datum.spending * -1, true)}
                 </p>
               </div>
               <hr class="tooltip-divider" />
               <div class="tooltip-data-line">
                 <p class="tooltip-data-text">Savings</p>
                 <p class="tooltip-data-text savings">
-                  {formatSignedCurrencyAmount(datum.income - datum.spending)}
+                  {formatSignedCurrencyAmount(datum.income - datum.spending, true)}
                 </p>
               </div>
             </div>
@@ -180,7 +184,8 @@
   }
 
   .tooltip-top {
-    --tooltip-ty: calc(-100% - 10px);
+    /* This value was found through trial-and-error and may need adjustments. */
+    --tooltip-ty: calc(175% - 10px);
   }
 
   .tooltip-bottom {
@@ -191,6 +196,7 @@
     display: flex;
     justify-content: center;
     width: 100%;
+    border-radius: 10px 10px 0px 0px;
     background-color: var(--grey-200);
   }
 
@@ -213,10 +219,12 @@
   .tooltip-data-line {
     display: flex;
     justify-content: space-between;
+    gap: 8px;
   }
 
   .tooltip-data-text {
     margin: 1px 0px;
+    white-space: nowrap;
   }
 
   .tooltip-divider {
