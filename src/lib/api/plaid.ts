@@ -2,6 +2,7 @@ import type { Account } from "$lib/types/account";
 import type { AccountsGetResponse } from "$lib/types/accounts_get_response";
 import type { LinkedInstitution } from "$lib/types/linked_institution";
 import type { PlaidAccount } from "$lib/types/plaid_account";
+import type { PlaidItem } from "$lib/types/plaid_item";
 import { invoke } from "@tauri-apps/api/core";
 
 const savePlaidCredentials = async (
@@ -12,6 +13,10 @@ const savePlaidCredentials = async (
     clientId: client_id,
     secret: secret,
   })) as string;
+};
+
+const getPlaidItems = async (): Promise<PlaidItem[]> => {
+  return await invoke("get_plaid_items");
 };
 
 const savePlaidClientId = async (client_id: string): Promise<void> => {
@@ -70,6 +75,7 @@ const syncTransactions = async (item_id: string): Promise<number> => {
 };
 
 export const plaidApi = {
+  getPlaidItems,
   savePlaidCredentials,
   savePlaidClientId,
   savePlaidSecret,

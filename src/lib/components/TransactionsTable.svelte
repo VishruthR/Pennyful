@@ -10,7 +10,7 @@
     type SortDirection,
   } from "$lib/components/SortArrows.svelte";
   import CategoryCombobox from "$lib/components/CategoryCombobox.svelte";
-  import { formatSignedCurrencyChange } from "$lib/utils/format";
+  import { formatSignedCurrencyAmount } from "$lib/utils/format";
   import { transactionsApi } from "$lib/api/transactions";
   import { categoriesApi } from "$lib/api/categories";
   import Icon from "@iconify/svelte";
@@ -268,7 +268,7 @@
               ? 'positive'
               : 'negative'}"
           >
-            {formatSignedCurrencyChange(transaction.transaction.amount)}
+            {formatSignedCurrencyAmount(transaction.transaction.amount)}
           </td>
         </tr>
       {/each}

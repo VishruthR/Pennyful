@@ -4,16 +4,34 @@
   import TopCategories from "$lib/components/TopCategories.svelte";
   import type { PageProps } from "./$types";
   import { invalidate } from "$app/navigation";
+  import Button from "$lib/components/Button.svelte";
+  import { plaidApi } from "$lib/api/plaid";
 
   let { data }: PageProps = $props();
 
   const handleTransactionsLoad = async () => {
     await invalidate("home:transactions-table");
   };
+
+  const syncTransactions = async () => {
+    const plaidItems = await plaidApi.getPlaidItems();
+    await Promise.all(
+      plaidItems.map(async (item) => {
+        const count = await plaidApi.syncTransactions(item.item_id);
+        console.log("transactions synced", count);
+      }),
+    );
+
+    await invalidate("home:transaction-table");
+  };
 </script>
 
 <main class="container">
-  <div class="stats-section">
+  <div class="header-row">
+    <h1 class="header-text">Hey, Vishruth!</h1>
+    <Button onclick={syncTransactions}>Sync Transaction</Button>
+  </div>
+  <div class="body">
     <MonthByMonthSpendingChart monthlyStats={data.monthlyStats} />
     <TopCategories categories={data.categories} />
   </div>
@@ -28,11 +46,23 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 32px;
-    gap: 48px;
+    padding: 16px 32px;
+    gap: 16px;
   }
 
-  .stats-section {
+  .header-row {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .header-text {
+    text-align: center;
+    margin: 0;
+  }
+
+  .body {
     display: flex;
     width: 100%;
     gap: 25px;

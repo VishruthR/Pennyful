@@ -1,6 +1,6 @@
 use std::fmt;
 
-#[derive(sqlx::FromRow, PartialEq, Debug)]
+#[derive(sqlx::FromRow, PartialEq, Debug, serde::Serialize)]
 pub struct PlaidItem {
     item_id: String,
     access_token: String,

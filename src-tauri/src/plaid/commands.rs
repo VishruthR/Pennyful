@@ -3,7 +3,9 @@ use crate::banks;
 use crate::categories;
 use crate::credentials;
 use crate::plaid;
+use crate::plaid::plaid_item::PlaidItem;
 use crate::plaid::plaid_transaction::PlaidTransaction;
+use crate::plaid::queries;
 use crate::transactions;
 use crate::transactions::dollars::Dollars;
 use crate::AppState;
@@ -31,6 +33,17 @@ fn plaid_client(app_handle: &tauri::AppHandle) -> Result<PlaidClient, String> {
         version: dotenv!("PLAID_VERSION").to_string(),
     };
     Ok(PlaidClient::new(http_client, auth))
+}
+
+#[tauri::command]
+pub async fn get_plaid_items(state: tauri::State<'_, AppState>) -> Result<Vec<PlaidItem>, String> {
+    let db = &state.db;
+
+    let plaid_items = queries::get_plaid_items(&db.0)
+        .await
+        .map_err(|e| e.to_string())?;
+
+    Ok(plaid_items)
 }
 
 #[tauri::command]
@@ -153,7 +166,7 @@ fn plaid_transaction_to_new_transaction(
         Some(plaid_transaction_id),
         Some(name),
         plaid_transaction.merchant_entity_id.clone(),
-        amount,
+        -amount,
         plaid_transaction
             .authorized_date
             .unwrap_or(plaid_transaction.date),
