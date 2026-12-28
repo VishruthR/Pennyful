@@ -28,7 +28,7 @@
 
 <main class="container">
   <div class="header-row">
-    <h1 class="header-text">Hey, Vishruth</h1>
+    <h1 class="header-text">Hey, Vishruth!</h1>
     <Button onclick={syncTransactions}>Sync Transaction</Button>
   </div>
   <div class="body">
