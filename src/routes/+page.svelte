@@ -28,9 +28,10 @@
 
 <main class="container">
   <div class="header-row">
+    <h1 class="header-text">Hey, Vishruth</h1>
     <Button onclick={syncTransactions}>Sync Transaction</Button>
   </div>
-  <div class="stats-section">
+  <div class="body">
     <MonthByMonthSpendingChart monthlyStats={data.monthlyStats} />
     <TopCategories categories={data.categories} />
   </div>
@@ -45,17 +46,23 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 32px;
-    gap: 48px;
+    padding: 16px 32px;
+    gap: 16px;
   }
 
   .header-row {
     display: flex;
     width: 100%;
-    justify-content: flex-end;
+    justify-content: space-between;
+    align-items: center;
   }
 
-  .stats-section {
+  .header-text {
+    text-align: center;
+    margin: 0;
+  }
+
+  .body {
     display: flex;
     width: 100%;
     gap: 25px;
