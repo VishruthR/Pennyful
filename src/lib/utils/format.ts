@@ -20,16 +20,17 @@ export function formatDate(date: string): string {
  * Formats a number as currency with sign prefix.
  * Positive amounts show as "$X.XX", negative as "-$X.XX".
  */
-export function formatSignedCurrencyAmount(amount: number, showPlusSign: boolean = false): string {
+export function formatSignedCurrencyAmount(
+  amount: number,
+  showPlusSign: boolean = false,
+): string {
   const absAmount = Math.abs(amount);
   const formatted = absAmount.toLocaleString("en-US", {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   });
 
-  const prefix = amount >= 0 
-    ? showPlusSign ? `+$` : `$` 
-    : `-$`;
+  const prefix = amount >= 0 ? (showPlusSign ? `+$` : `$`) : `-$`;
   return `${prefix}${formatted}`;
 }
 

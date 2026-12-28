@@ -130,7 +130,9 @@
             <div class="tooltip-data">
               <div class="tooltip-data-line">
                 <p class="tooltip-data-text">Income</p>
-                <p class="tooltip-data-text income">{formatSignedCurrencyAmount(datum.income, true)}</p>
+                <p class="tooltip-data-text income">
+                  {formatSignedCurrencyAmount(datum.income, true)}
+                </p>
               </div>
               <div class="tooltip-data-line">
                 <p class="tooltip-data-text">Spending</p>
@@ -142,7 +144,10 @@
               <div class="tooltip-data-line">
                 <p class="tooltip-data-text">Savings</p>
                 <p class="tooltip-data-text savings">
-                  {formatSignedCurrencyAmount(datum.income - datum.spending, true)}
+                  {formatSignedCurrencyAmount(
+                    datum.income - datum.spending,
+                    true,
+                  )}
                 </p>
               </div>
             </div>
