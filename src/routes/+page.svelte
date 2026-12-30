@@ -57,13 +57,8 @@
   .header-row {
     display: flex;
     width: 100%;
-    justify-content: space-between;
+    justify-content: flex-end;
     align-items: center;
-  }
-
-  .header-text {
-    text-align: center;
-    margin: 0;
   }
 
   .body {
