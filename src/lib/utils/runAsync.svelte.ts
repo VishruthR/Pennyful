@@ -11,7 +11,7 @@ interface AsyncRunner<T extends GenericFunction> {
 }
 
 export function runAsync<T extends GenericFunction>(
-  asyncFn: T,
+  asyncFn: AsyncGenericFunction<T>,
 ): AsyncRunner<T> {
   let loading = $state(false);
   let error: string | Error | null = $state(null);
@@ -19,7 +19,7 @@ export function runAsync<T extends GenericFunction>(
   const run: AsyncGenericFunction<T> = async (...args) => {
     try {
       loading = true;
-      return await asyncFn(args);
+      return await asyncFn(...args);
     } catch (e) {
       if (typeof e == "string" || e instanceof Error) {
         error = e;

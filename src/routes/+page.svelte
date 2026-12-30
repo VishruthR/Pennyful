@@ -14,7 +14,7 @@
     await invalidate("home:transactions-table");
   };
 
-  let runSync = runAsync(async () => {
+  let syncTransactions = runAsync(async () => {
     const plaidItems = await plaidApi.getPlaidItems();
     await Promise.all(
       plaidItems.map(async (item) => {
@@ -30,8 +30,8 @@
 <main class="container">
   <div class="header-row">
     <Button
-      onclick={() => runSync.run()}
-      loading={runSync.loading()}
+      onclick={() => syncTransactions.run()}
+      loading={syncTransactions.loading()}
       loadingText="Loading...">Sync Transaction</Button
     >
   </div>

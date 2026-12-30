@@ -51,9 +51,6 @@
 <style>
   .btn {
     display: inline-grid;
-    /* display: inline-flex; */
-    /* align-items: center; */
-    /* justify-content: center; */
     place-items: center;
     gap: 8px;
     padding: 16px 32px;
