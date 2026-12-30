@@ -6,6 +6,7 @@
   import { invalidate } from "$app/navigation";
   import Button from "$lib/components/Button.svelte";
   import { plaidApi } from "$lib/api/plaid";
+  import { runAsync } from "$lib/utils/runAsync.svelte";
 
   let { data }: PageProps = $props();
 
@@ -13,7 +14,7 @@
     await invalidate("home:transactions-table");
   };
 
-  const syncTransactions = async () => {
+  let syncTransactions = runAsync(async () => {
     const plaidItems = await plaidApi.getPlaidItems();
     await Promise.all(
       plaidItems.map(async (item) => {
@@ -23,13 +24,16 @@
     );
 
     await invalidate("home:transaction-table");
-  };
+  });
 </script>
 
 <main class="container">
   <div class="header-row">
-    <h1 class="header-text">Hey, Vishruth!</h1>
-    <Button onclick={syncTransactions}>Sync Transaction</Button>
+    <Button
+      onclick={() => syncTransactions.run()}
+      loading={syncTransactions.loading()}
+      loadingText="Loading...">Sync Transaction</Button
+    >
   </div>
   <div class="body">
     <MonthByMonthSpendingChart monthlyStats={data.monthlyStats} />
@@ -53,13 +57,8 @@
   .header-row {
     display: flex;
     width: 100%;
-    justify-content: space-between;
+    justify-content: flex-end;
     align-items: center;
-  }
-
-  .header-text {
-    text-align: center;
-    margin: 0;
   }
 
   .body {
